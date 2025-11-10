@@ -1,0 +1,614 @@
+USE [Hostel_Managment_System]
+GO
+ALTER TABLE [dbo].[StaffSalaryHistory] DROP CONSTRAINT [FK_StaffSalaryHistory_StaffSalary1]
+GO
+ALTER TABLE [dbo].[StaffSalary] DROP CONSTRAINT [FK_StaffSalary_UserInfo]
+GO
+ALTER TABLE [dbo].[RoomManagment] DROP CONSTRAINT [FK_RoomManagment_RoomType]
+GO
+ALTER TABLE [dbo].[RoomManagment] DROP CONSTRAINT [FK_RoomManagment_ReserveRoom]
+GO
+ALTER TABLE [dbo].[RoomBooking4] DROP CONSTRAINT [FK_RoomBooking4_UserInfo]
+GO
+ALTER TABLE [dbo].[RoomBooking4] DROP CONSTRAINT [FK_RoomBooking4_RoomManagment]
+GO
+ALTER TABLE [dbo].[RoomBooking3] DROP CONSTRAINT [FK_RoomBooking2_RoomBooking2]
+GO
+ALTER TABLE [dbo].[Payment2] DROP CONSTRAINT [FK_Payment2_Payment2]
+GO
+ALTER TABLE [dbo].[Pay_History] DROP CONSTRAINT [FK_Pay_History_UserInfo]
+GO
+ALTER TABLE [dbo].[MessageBox] DROP CONSTRAINT [FK_MessageBox_UserInfo]
+GO
+ALTER TABLE [dbo].[MealHistory] DROP CONSTRAINT [FK_MealHistory_UserInfo]
+GO
+ALTER TABLE [dbo].[ComplainBox] DROP CONSTRAINT [FK_ComplainBox_UserInfo]
+GO
+/****** Object:  Table [dbo].[UserInfo]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[UserInfo]') AND type in (N'U'))
+DROP TABLE [dbo].[UserInfo]
+GO
+/****** Object:  Table [dbo].[StaffSalaryHistory]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[StaffSalaryHistory]') AND type in (N'U'))
+DROP TABLE [dbo].[StaffSalaryHistory]
+GO
+/****** Object:  Table [dbo].[StaffSalary]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[StaffSalary]') AND type in (N'U'))
+DROP TABLE [dbo].[StaffSalary]
+GO
+/****** Object:  Table [dbo].[RoomType]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[RoomType]') AND type in (N'U'))
+DROP TABLE [dbo].[RoomType]
+GO
+/****** Object:  Table [dbo].[RoomManagment]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[RoomManagment]') AND type in (N'U'))
+DROP TABLE [dbo].[RoomManagment]
+GO
+/****** Object:  Table [dbo].[RoomBooking4]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[RoomBooking4]') AND type in (N'U'))
+DROP TABLE [dbo].[RoomBooking4]
+GO
+/****** Object:  Table [dbo].[RoomBooking3]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[RoomBooking3]') AND type in (N'U'))
+DROP TABLE [dbo].[RoomBooking3]
+GO
+/****** Object:  Table [dbo].[RoomBooking]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[RoomBooking]') AND type in (N'U'))
+DROP TABLE [dbo].[RoomBooking]
+GO
+/****** Object:  Table [dbo].[ReserveRoom]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[ReserveRoom]') AND type in (N'U'))
+DROP TABLE [dbo].[ReserveRoom]
+GO
+/****** Object:  Table [dbo].[Payment2]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Payment2]') AND type in (N'U'))
+DROP TABLE [dbo].[Payment2]
+GO
+/****** Object:  Table [dbo].[Payment]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Payment]') AND type in (N'U'))
+DROP TABLE [dbo].[Payment]
+GO
+/****** Object:  Table [dbo].[Pay_History]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Pay_History]') AND type in (N'U'))
+DROP TABLE [dbo].[Pay_History]
+GO
+/****** Object:  Table [dbo].[MessageBox]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MessageBox]') AND type in (N'U'))
+DROP TABLE [dbo].[MessageBox]
+GO
+/****** Object:  Table [dbo].[MealHistory]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MealHistory]') AND type in (N'U'))
+DROP TABLE [dbo].[MealHistory]
+GO
+/****** Object:  Table [dbo].[Meal_Package]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Meal_Package]') AND type in (N'U'))
+DROP TABLE [dbo].[Meal_Package]
+GO
+/****** Object:  Table [dbo].[ComplainBox]    Script Date: 10/5/2025 8:34:04 PM ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[ComplainBox]') AND type in (N'U'))
+DROP TABLE [dbo].[ComplainBox]
+GO
+/****** Object:  Table [dbo].[ComplainBox]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ComplainBox](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StuID] [int] NOT NULL,
+	[Date] [nvarchar](50) NOT NULL,
+	[Message] [nvarchar](max) NOT NULL,
+	[Count] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_ComplainBox] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Meal_Package]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Meal_Package](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Package] [nvarchar](250) NOT NULL,
+	[Breakfast] [nvarchar](250) NOT NULL,
+	[Lunch] [nvarchar](250) NOT NULL,
+	[Dinner] [nvarchar](250) NOT NULL,
+	[Amount] [int] NOT NULL,
+ CONSTRAINT [PK_Meal_Package] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[MealHistory]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[MealHistory](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[BookingDate] [nvarchar](50) NOT NULL,
+	[Package] [nvarchar](250) NOT NULL,
+	[Amount] [nvarchar](max) NOT NULL,
+	[StuID] [int] NOT NULL,
+ CONSTRAINT [PK_MealHistory] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[MessageBox]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[MessageBox](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StuID] [int] NOT NULL,
+	[Mssg] [nvarchar](max) NOT NULL,
+	[Count] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_MessageBox] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Pay_History]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Pay_History](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StuID] [int] NOT NULL,
+	[PaymentDate] [nvarchar](50) NOT NULL,
+	[Amount] [nvarchar](max) NOT NULL,
+	[PaymentType] [nvarchar](max) NOT NULL,
+ CONSTRAINT [PK_Pay_History] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Payment]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Payment](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StudentName] [nvarchar](250) NOT NULL,
+	[RoomFare] [int] NOT NULL,
+	[MealCost] [int] NOT NULL,
+	[PaymentType] [nvarchar](50) NOT NULL,
+	[PaymentDate] [nvarchar](50) NOT NULL,
+	[TotalAmount] [int] NOT NULL,
+	[PaidAmount] [int] NOT NULL,
+	[Due] [int] NOT NULL,
+ CONSTRAINT [PK_Payment] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Payment2]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Payment2](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[BookingID] [int] NOT NULL,
+	[MealCost] [int] NOT NULL,
+	[PaymentType] [nvarchar](50) NOT NULL,
+	[PaymentDate] [nvarchar](50) NOT NULL,
+	[TotalAmount] [int] NOT NULL,
+	[PaidAmount] [int] NOT NULL,
+	[Due] [int] NOT NULL,
+ CONSTRAINT [PK_Payment2] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ReserveRoom]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ReserveRoom](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[RoomNo] [nvarchar](255) NOT NULL,
+	[Capacity] [int] NOT NULL,
+	[Count] [int] NOT NULL,
+	[Status] [nvarchar](250) NOT NULL,
+ CONSTRAINT [PK_ReserveRoom] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RoomBooking]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RoomBooking](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](250) NOT NULL,
+	[RoomNo] [nvarchar](50) NOT NULL,
+	[BookingDate] [nvarchar](50) NOT NULL,
+	[Status] [nvarchar](50) NOT NULL,
+	[Amount] [int] NOT NULL,
+	[RoomType] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_RoomBooking] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RoomBooking3]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RoomBooking3](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StuID] [int] NOT NULL,
+	[RoomNo] [nvarchar](50) NOT NULL,
+	[BookingDate] [nvarchar](50) NOT NULL,
+	[Status] [nvarchar](max) NOT NULL,
+	[Amount] [int] NOT NULL,
+	[RoomType] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_RoomBooking2] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RoomBooking4]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RoomBooking4](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StuID] [int] NOT NULL,
+	[RoomManagmentID] [int] NOT NULL,
+	[BookingDate] [nvarchar](max) NOT NULL,
+	[Status] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_RoomBooking4] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RoomManagment]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RoomManagment](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[RoomTypeID] [int] NOT NULL,
+	[ReserveID] [int] NOT NULL,
+	[Amount] [int] NOT NULL,
+	[Allowed] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_RoomManagment] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RoomType]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RoomType](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[RoomType] [nvarchar](250) NOT NULL,
+ CONSTRAINT [PK_RoomType] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[StaffSalary]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[StaffSalary](
+	[ID] [int] NOT NULL,
+	[Salary] [int] NOT NULL,
+	[Status] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_StaffSalary] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[StaffSalaryHistory]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[StaffSalaryHistory](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Date] [nvarchar](max) NOT NULL,
+	[Amount] [int] NOT NULL,
+	[StaffID] [int] NOT NULL,
+ CONSTRAINT [PK_StaffSalaryHistory_1] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserInfo]    Script Date: 10/5/2025 8:34:04 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserInfo](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[UserName] [nvarchar](255) NOT NULL,
+	[Email] [nvarchar](255) NOT NULL,
+	[Phone] [nvarchar](50) NOT NULL,
+	[DOB] [nvarchar](50) NOT NULL,
+	[Gender] [nvarchar](50) NOT NULL,
+	[UserType] [nvarchar](50) NOT NULL,
+	[Password] [nvarchar](50) NOT NULL,
+ CONSTRAINT [PK_UserInfo] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[ComplainBox] ON 
+GO
+INSERT [dbo].[ComplainBox] ([ID], [StuID], [Date], [Message], [Count]) VALUES (5, 53, N'02-10-2025', N'pussy r room vaia', N'Read')
+GO
+INSERT [dbo].[ComplainBox] ([ID], [StuID], [Date], [Message], [Count]) VALUES (6, 4, N'04-10-2025', N'Confirm kor magi', N'Read')
+GO
+INSERT [dbo].[ComplainBox] ([ID], [StuID], [Date], [Message], [Count]) VALUES (7, 31, N'05-10-2025', N'Dhoner bed vaia', N'Read')
+GO
+INSERT [dbo].[ComplainBox] ([ID], [StuID], [Date], [Message], [Count]) VALUES (8, 4, N'05-10-2025', N'clean  toilet', N'Read')
+GO
+SET IDENTITY_INSERT [dbo].[ComplainBox] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Meal_Package] ON 
+GO
+INSERT [dbo].[Meal_Package] ([ID], [Package], [Breakfast], [Lunch], [Dinner], [Amount]) VALUES (1, N'Meal1', N'Bread,Egg,Jelly', N'Birani,Chiken', N'Polao,Beef,Kabab', 600)
+GO
+INSERT [dbo].[Meal_Package] ([ID], [Package], [Breakfast], [Lunch], [Dinner], [Amount]) VALUES (2, N'Meal2', N'Bread,Omlet', N'Rice,Chicken', N'Rice,Beef', 450)
+GO
+INSERT [dbo].[Meal_Package] ([ID], [Package], [Breakfast], [Lunch], [Dinner], [Amount]) VALUES (3, N'Meal3', N'Ruti,Omlet', N'Rice,Vorta,Egg', N'Rice,Vegatable,Vorta', 200)
+GO
+INSERT [dbo].[Meal_Package] ([ID], [Package], [Breakfast], [Lunch], [Dinner], [Amount]) VALUES (4, N'Meal4', N'Porata,Vegatable,Omlet', N'Polao,Beef', N'Nan,grill', 500)
+GO
+SET IDENTITY_INSERT [dbo].[Meal_Package] OFF
+GO
+SET IDENTITY_INSERT [dbo].[MealHistory] ON 
+GO
+INSERT [dbo].[MealHistory] ([ID], [BookingDate], [Package], [Amount], [StuID]) VALUES (9, N'04-10-2025', N'Meal4', N'500', 60)
+GO
+SET IDENTITY_INSERT [dbo].[MealHistory] OFF
+GO
+SET IDENTITY_INSERT [dbo].[MessageBox] ON 
+GO
+INSERT [dbo].[MessageBox] ([ID], [StuID], [Mssg], [Count]) VALUES (1013, 4, N'clear your due ', N'True')
+GO
+INSERT [dbo].[MessageBox] ([ID], [StuID], [Mssg], [Count]) VALUES (1014, 31, N'clear your due', N'True')
+GO
+SET IDENTITY_INSERT [dbo].[MessageBox] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Pay_History] ON 
+GO
+INSERT [dbo].[Pay_History] ([ID], [StuID], [PaymentDate], [Amount], [PaymentType]) VALUES (1014, 60, N'04-10-2025', N'2500', N'Cash')
+GO
+INSERT [dbo].[Pay_History] ([ID], [StuID], [PaymentDate], [Amount], [PaymentType]) VALUES (1015, 60, N'04-10-2025', N'1000', N'Card')
+GO
+INSERT [dbo].[Pay_History] ([ID], [StuID], [PaymentDate], [Amount], [PaymentType]) VALUES (1016, 4, N'05-10-2025', N'3000', N'Card')
+GO
+INSERT [dbo].[Pay_History] ([ID], [StuID], [PaymentDate], [Amount], [PaymentType]) VALUES (1017, 4, N'05-10-2025', N'500', N'Nagad')
+GO
+INSERT [dbo].[Pay_History] ([ID], [StuID], [PaymentDate], [Amount], [PaymentType]) VALUES (1018, 31, N'05-10-2025', N'2500', N'Cash')
+GO
+INSERT [dbo].[Pay_History] ([ID], [StuID], [PaymentDate], [Amount], [PaymentType]) VALUES (1019, 31, N'05-10-2025', N'500', N'Bkash')
+GO
+SET IDENTITY_INSERT [dbo].[Pay_History] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Payment2] ON 
+GO
+INSERT [dbo].[Payment2] ([ID], [BookingID], [MealCost], [PaymentType], [PaymentDate], [TotalAmount], [PaidAmount], [Due]) VALUES (21, 69, 0, N'Nagad', N'05-10-2025', 4000, 3500, 500)
+GO
+INSERT [dbo].[Payment2] ([ID], [BookingID], [MealCost], [PaymentType], [PaymentDate], [TotalAmount], [PaidAmount], [Due]) VALUES (23, 71, 500, N'Card', N'04-10-2025', 4500, 3500, 1000)
+GO
+INSERT [dbo].[Payment2] ([ID], [BookingID], [MealCost], [PaymentType], [PaymentDate], [TotalAmount], [PaidAmount], [Due]) VALUES (24, 72, 0, N'Bkash', N'05-10-2025', 4000, 3000, 1000)
+GO
+SET IDENTITY_INSERT [dbo].[Payment2] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ReserveRoom] ON 
+GO
+INSERT [dbo].[ReserveRoom] ([ID], [RoomNo], [Capacity], [Count], [Status]) VALUES (1, N'A1', 3, 0, N'Available')
+GO
+INSERT [dbo].[ReserveRoom] ([ID], [RoomNo], [Capacity], [Count], [Status]) VALUES (2, N'A2', 3, 2, N'Available')
+GO
+INSERT [dbo].[ReserveRoom] ([ID], [RoomNo], [Capacity], [Count], [Status]) VALUES (3, N'A3', 3, 0, N'Available')
+GO
+INSERT [dbo].[ReserveRoom] ([ID], [RoomNo], [Capacity], [Count], [Status]) VALUES (4, N'A4', 3, 1, N'Available')
+GO
+INSERT [dbo].[ReserveRoom] ([ID], [RoomNo], [Capacity], [Count], [Status]) VALUES (5, N'A5', 3, 0, N'Available')
+GO
+SET IDENTITY_INSERT [dbo].[ReserveRoom] OFF
+GO
+SET IDENTITY_INSERT [dbo].[RoomBooking4] ON 
+GO
+INSERT [dbo].[RoomBooking4] ([ID], [StuID], [RoomManagmentID], [BookingDate], [Status]) VALUES (69, 4, 3, N'2025-10-04', N'Confirm')
+GO
+INSERT [dbo].[RoomBooking4] ([ID], [StuID], [RoomManagmentID], [BookingDate], [Status]) VALUES (71, 60, 5, N'2025-10-04', N'Confirm')
+GO
+INSERT [dbo].[RoomBooking4] ([ID], [StuID], [RoomManagmentID], [BookingDate], [Status]) VALUES (72, 31, 3, N'2025-10-05', N'Confirm')
+GO
+SET IDENTITY_INSERT [dbo].[RoomBooking4] OFF
+GO
+SET IDENTITY_INSERT [dbo].[RoomManagment] ON 
+GO
+INSERT [dbo].[RoomManagment] ([ID], [RoomTypeID], [ReserveID], [Amount], [Allowed]) VALUES (2, 1, 5, 5000, N'Male ')
+GO
+INSERT [dbo].[RoomManagment] ([ID], [RoomTypeID], [ReserveID], [Amount], [Allowed]) VALUES (3, 2, 2, 4000, N'Male ')
+GO
+INSERT [dbo].[RoomManagment] ([ID], [RoomTypeID], [ReserveID], [Amount], [Allowed]) VALUES (4, 1, 3, 5000, N'Female')
+GO
+INSERT [dbo].[RoomManagment] ([ID], [RoomTypeID], [ReserveID], [Amount], [Allowed]) VALUES (5, 2, 4, 4000, N'Female')
+GO
+SET IDENTITY_INSERT [dbo].[RoomManagment] OFF
+GO
+SET IDENTITY_INSERT [dbo].[RoomType] ON 
+GO
+INSERT [dbo].[RoomType] ([ID], [RoomType]) VALUES (1, N'Luxury')
+GO
+INSERT [dbo].[RoomType] ([ID], [RoomType]) VALUES (2, N'Medium')
+GO
+INSERT [dbo].[RoomType] ([ID], [RoomType]) VALUES (3, N'Normal')
+GO
+SET IDENTITY_INSERT [dbo].[RoomType] OFF
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (7, 20000, N'Clear')
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (9, 9000, N'Clear')
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (12, 10000, N'Clear')
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (13, 25000, N'Pending')
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (52, 25000, N'Clear')
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (56, 20000, N'Clear')
+GO
+INSERT [dbo].[StaffSalary] ([ID], [Salary], [Status]) VALUES (57, 22000, N'Pending')
+GO
+SET IDENTITY_INSERT [dbo].[StaffSalaryHistory] ON 
+GO
+INSERT [dbo].[StaffSalaryHistory] ([ID], [Date], [Amount], [StaffID]) VALUES (12, N'01-10-2025', 25000, 52)
+GO
+INSERT [dbo].[StaffSalaryHistory] ([ID], [Date], [Amount], [StaffID]) VALUES (13, N'01-10-2025', 9000, 9)
+GO
+INSERT [dbo].[StaffSalaryHistory] ([ID], [Date], [Amount], [StaffID]) VALUES (14, N'02-10-2025', 20000, 7)
+GO
+INSERT [dbo].[StaffSalaryHistory] ([ID], [Date], [Amount], [StaffID]) VALUES (15, N'02-10-2025', 10000, 12)
+GO
+INSERT [dbo].[StaffSalaryHistory] ([ID], [Date], [Amount], [StaffID]) VALUES (16, N'03-10-2025', 20000, 56)
+GO
+SET IDENTITY_INSERT [dbo].[StaffSalaryHistory] OFF
+GO
+SET IDENTITY_INSERT [dbo].[UserInfo] ON 
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (1, N'Admin', N'admin@gmail.com', N'01234567899', N'16-09-2025', N'Male ', N'Admin', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (4, N'Nazmus Sadat', N'sadat@gmail.com', N'01533447029', N'08-12-2003', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (7, N'Jamal Uddin', N'jamal@gmail.com', N'01234567899', N'16-09-2025', N'Male', N'Warden', N'123456')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (9, N'Renu Begum', N'renu@gmail.com', N'01234567899', N'16-09-2025', N'Female', N'Cook', N'123456')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (12, N'Kamal Miya', N'kamal@gmail.com', N'01234567899', N'16-09-2025', N'Male', N'Security', N'123456')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (13, N'Sakib Hasan', N'sakin@gmail.com', N'01234567899', N'16-09-2025', N'Male', N'Warden', N'123456')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (22, N'Uday Dey', N'udayDey@gmail.com', N'01234567899', N'01-02-2000', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (31, N'MD Saadman Sakib', N'sakib@gmail.com', N'01634852074', N'12-10-2003', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (34, N'Fardin Ahmed ', N'fardin@gmail.com', N'01577835642', N'12-07-2001', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (35, N'Admin2', N'admin2@gmail.com', N'01544226783', N'08-02-2000', N'Male', N'Admin', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (36, N'Drubo Roy', N'drubo@gmail.com', N'01677335271', N'28-02-2002', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (37, N'Wali Hasan', N'wali22@gmail.com', N'01733997465', N'02-01-2000', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (40, N'Rakib', N'rakib@gmaail.com', N'01836452366', N'02-02-2000', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (42, N'Mehedi Hasan', N'mehedi@gmail.com', N'01274836390', N'01-02-2000', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (52, N'Nazmul Hasan', N'nazmul@gmail.com', N'01344227028', N'26-12-1988', N'Male', N'Warden', N'123456')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (53, N'Urmi ', N'urmi@gmail.com', N'01377664589', N'11-05-2003', N'Female', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (56, N'Eva', N'eva@gmail.com', N'01633445678', N'07-02-2000', N'Female', N'Warden', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (57, N'Rofik Islam', N'rofik@gmail.com', N'01344455667', N'25-12-1988', N'Male', N'Accountant', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (58, N'Neha Uddin', N'neha@gmail.com', N'01632553456', N'22-06-2004', N'Female', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (59, N'Sakib', N'sakib@gmail.com', N'01622443565', N'04-10-2025', N'Male', N'Student', N'12345')
+GO
+INSERT [dbo].[UserInfo] ([ID], [UserName], [Email], [Phone], [DOB], [Gender], [UserType], [Password]) VALUES (60, N'Jerin', N'jerin@gmail.com', N'01965443456', N'04-02-2000', N'Female', N'Student', N'12345')
+GO
+SET IDENTITY_INSERT [dbo].[UserInfo] OFF
+GO
+ALTER TABLE [dbo].[ComplainBox]  WITH CHECK ADD  CONSTRAINT [FK_ComplainBox_UserInfo] FOREIGN KEY([StuID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[ComplainBox] CHECK CONSTRAINT [FK_ComplainBox_UserInfo]
+GO
+ALTER TABLE [dbo].[MealHistory]  WITH CHECK ADD  CONSTRAINT [FK_MealHistory_UserInfo] FOREIGN KEY([StuID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[MealHistory] CHECK CONSTRAINT [FK_MealHistory_UserInfo]
+GO
+ALTER TABLE [dbo].[MessageBox]  WITH CHECK ADD  CONSTRAINT [FK_MessageBox_UserInfo] FOREIGN KEY([StuID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[MessageBox] CHECK CONSTRAINT [FK_MessageBox_UserInfo]
+GO
+ALTER TABLE [dbo].[Pay_History]  WITH CHECK ADD  CONSTRAINT [FK_Pay_History_UserInfo] FOREIGN KEY([StuID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[Pay_History] CHECK CONSTRAINT [FK_Pay_History_UserInfo]
+GO
+ALTER TABLE [dbo].[Payment2]  WITH CHECK ADD  CONSTRAINT [FK_Payment2_Payment2] FOREIGN KEY([BookingID])
+REFERENCES [dbo].[RoomBooking4] ([ID])
+GO
+ALTER TABLE [dbo].[Payment2] CHECK CONSTRAINT [FK_Payment2_Payment2]
+GO
+ALTER TABLE [dbo].[RoomBooking3]  WITH CHECK ADD  CONSTRAINT [FK_RoomBooking2_RoomBooking2] FOREIGN KEY([StuID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[RoomBooking3] CHECK CONSTRAINT [FK_RoomBooking2_RoomBooking2]
+GO
+ALTER TABLE [dbo].[RoomBooking4]  WITH CHECK ADD  CONSTRAINT [FK_RoomBooking4_RoomManagment] FOREIGN KEY([RoomManagmentID])
+REFERENCES [dbo].[RoomManagment] ([ID])
+GO
+ALTER TABLE [dbo].[RoomBooking4] CHECK CONSTRAINT [FK_RoomBooking4_RoomManagment]
+GO
+ALTER TABLE [dbo].[RoomBooking4]  WITH CHECK ADD  CONSTRAINT [FK_RoomBooking4_UserInfo] FOREIGN KEY([StuID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[RoomBooking4] CHECK CONSTRAINT [FK_RoomBooking4_UserInfo]
+GO
+ALTER TABLE [dbo].[RoomManagment]  WITH CHECK ADD  CONSTRAINT [FK_RoomManagment_ReserveRoom] FOREIGN KEY([ReserveID])
+REFERENCES [dbo].[ReserveRoom] ([ID])
+GO
+ALTER TABLE [dbo].[RoomManagment] CHECK CONSTRAINT [FK_RoomManagment_ReserveRoom]
+GO
+ALTER TABLE [dbo].[RoomManagment]  WITH CHECK ADD  CONSTRAINT [FK_RoomManagment_RoomType] FOREIGN KEY([RoomTypeID])
+REFERENCES [dbo].[RoomType] ([ID])
+GO
+ALTER TABLE [dbo].[RoomManagment] CHECK CONSTRAINT [FK_RoomManagment_RoomType]
+GO
+ALTER TABLE [dbo].[StaffSalary]  WITH CHECK ADD  CONSTRAINT [FK_StaffSalary_UserInfo] FOREIGN KEY([ID])
+REFERENCES [dbo].[UserInfo] ([ID])
+GO
+ALTER TABLE [dbo].[StaffSalary] CHECK CONSTRAINT [FK_StaffSalary_UserInfo]
+GO
+ALTER TABLE [dbo].[StaffSalaryHistory]  WITH CHECK ADD  CONSTRAINT [FK_StaffSalaryHistory_StaffSalary1] FOREIGN KEY([StaffID])
+REFERENCES [dbo].[StaffSalary] ([ID])
+GO
+ALTER TABLE [dbo].[StaffSalaryHistory] CHECK CONSTRAINT [FK_StaffSalaryHistory_StaffSalary1]
+GO
